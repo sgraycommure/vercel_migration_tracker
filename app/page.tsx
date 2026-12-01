@@ -1,5 +1,6 @@
 "use client";
 
+import GoogleSignIn from "./google-sign-in";
 import { createClient, type Session } from "@supabase/supabase-js";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { catalogKinds, day, labels, launchCategories, stamp, statuses, table, tools, validLink, type Entry, type Kind, type Scope, type Tab, type ToolKey } from "./model";
@@ -12,6 +13,8 @@ import { TestingActivity, WorkspaceTesting, type TrackedOutcome } from "./testin
 import ReleaseTesting from "./release-testing";
 import ReadinessPlan from "./readiness-plan";
 
+const trackerGoogleClientId = process.env.NEXT_PUBLIC_VERCEL_ENV === "production" ? process.env.NEXT_PUBLIC_TRACKER_GOOGLE_CLIENT_ID : undefined;
+const trackerProductionOrigin = "https://vercelmigrationtracker.vercel.app";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const client = url && key ? createClient(url, key, {
@@ -367,7 +370,11 @@ export default function Home() {
               <button className="secondary" onClick={() => void client.auth.signOut()}>Sign out</button>
               {problem && <button className="primary" onClick={() => setRefresh(value => value + 1)}>Retry</button>}
             </div>
-          </> : <button className="primary" disabled={signingIn} onClick={() => void signIn()}>{signingIn ? "Opening Google…" : "Sign in with Google"}</button>}
+          </> : trackerGoogleClientId
+            ? window.location.origin === trackerProductionOrigin
+              ? <GoogleSignIn auth={client.auth} clientId={trackerGoogleClientId} />
+              : <a className="primary" href={trackerProductionOrigin}>Sign in with Google</a>
+            : <button className="primary" disabled={signingIn} onClick={() => void signIn()}>{signingIn ? "Opening Google…" : "Sign in with Google"}</button>}
       </section>
     </main>;
   }
