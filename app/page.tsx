@@ -13,7 +13,7 @@ import { TestingActivity, WorkspaceTesting, type TrackedOutcome } from "./testin
 import ReleaseTesting from "./release-testing";
 import ReadinessPlan from "./readiness-plan";
 
-const trackerGoogleClientId = process.env.NEXT_PUBLIC_VERCEL_ENV === "production" ? process.env.NEXT_PUBLIC_TRACKER_GOOGLE_CLIENT_ID : undefined;
+const trackerGoogleClientId = process.env.NEXT_PUBLIC_TRACKER_GOOGLE_CLIENT_ID;
 const trackerProductionOrigin = "https://vercelmigrationtracker.vercel.app";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
