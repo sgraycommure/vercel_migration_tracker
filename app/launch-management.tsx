@@ -56,7 +56,7 @@ export default function LaunchManagement({ entries, managing, showBuildPlans, pe
           {entry.details && <p>{entry.details}</p>}
           {entry.readiness_latest_status && <p><strong>Latest status</strong> {entry.readiness_latest_status}</p>}
           <div className="launch-meta">
-            <span>{entry.owner || "Unassigned"}</span>
+            {entry.kind !== "launch" && <span>{entry.owner || "Unassigned"}</span>}
             <span>{entry.due_date ? `Due ${day.format(new Date(entry.due_date))}` : "No due date"}</span>
             {entry.kind !== "launch" && <span>{entry.status}</span>}
           </div>
