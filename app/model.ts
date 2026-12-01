@@ -10,10 +10,12 @@ export type ToolKey = (typeof tools)[number]["key"];
 export type Kind = "tool" | "feature" | "metric" | "feedback" | "plan" | "test" | "launch" | "qa";
 export type Tab = "overview" | "catalog" | "feedback" | "plan" | "test" | "launch" | "testing";
 
+export const feedbackStatuses = ["Pending", "Reviewed - Not Proceeding", "Resolved"] as const;
+
 const catalogStatuses = ["Implemented", "Needs verification", "Data gap", "Removed", "Planned"];
 export const statuses: Record<Kind, string[]> = {
   tool: catalogStatuses, feature: catalogStatuses, metric: catalogStatuses,
-  feedback: ["New", "Triaged", "Resolved"],
+  feedback: [...feedbackStatuses],
   plan: ["Backlog", "Planned", "In progress", "Ready for testing", "Shipped"],
   test: ["Started", "Passed", "Failed", "Blocked"],
   launch: ["Open", "Complete"], qa: ["Open", "Passed", "Failed", "Blocked"]
@@ -44,6 +46,10 @@ export type Entry = {
   feedback_response: string | null;
   feedback_sheet_present: boolean;
   parent_id: string | null;
+  readiness_latest_status: string | null;
+  readiness_group: string | null;
+  readiness_overview_order: number | null;
+  readiness_tool_order: number | null;
   created_by: string | null;
   actor_email: string | null;
   created_at: string;
@@ -64,6 +70,8 @@ export function validLink(value: string | null) {
     return null;
   }
 }
+
+export const punchListSummaryGroup = "642a31a7-6544-4057-8f60-ab210a68ae10";
 
 export const launchCategories = ["Punch list", "Training", "Office hours", "Testing", "Stakeholder approval", "Communications", "Cutover & support"];
 
