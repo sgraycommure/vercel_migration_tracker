@@ -717,7 +717,7 @@ function EntryDetails({ entry, parent, close, edit, add, showSources }: {
       {parent && <p><strong>Related entry</strong> {parent.title}</p>}
       {entry.actor_email && <p><strong>{entry.kind === "test" ? "Tester" : "Submitted by"}</strong> {entry.actor_email}</p>}
       {entry.environment && <p><strong>Environment</strong> {entry.environment}</p>}
-      {entry.owner && <p><strong>Owner</strong> {entry.owner}</p>}
+      {entry.owner && entry.kind !== "launch" && <p><strong>Owner</strong> {entry.owner}</p>}
       {entry.due_date && <p><strong>Target date</strong> {day.format(new Date(entry.due_date))}</p>}
       <p className="muted">{entry.kind === "test" ? "Logged" : "Last updated"} {stamp.format(new Date(entry.updated_at))} ET</p>
       <div className="actions">{deployment && <a href={deployment} target="_blank" rel="noreferrer">{entry.kind === "launch" ? "Open related link" : "Open deployment"} ↗</a>}
@@ -769,7 +769,7 @@ function Editor({ draft, scope, entries, onClose, onSaved, onFailure, showSource
     }
     const values = {
       title, details: read("details"), status: read("status"), parent_id: tool && related || null,
-      area: read("area") || null, owner: read("owner") || null, due_date: read("due_date") || null,
+      area: read("area") || null, ...(kind === "launch" ? {} : { owner: read("owner") || null }), due_date: read("due_date") || null,
       ...(showSources ? { deployment_url: deployment || null, source_url: source || null } : {}),
       ...(kind === "launch" ? { readiness_latest_status: read("readiness_latest_status") || null } : {}),
       ...(kind === "metric" ? { metric_source: read("metric_source") || null } : {})
@@ -843,7 +843,7 @@ function Editor({ draft, scope, entries, onClose, onSaved, onFailure, showSource
         {kind === "launch" && <label>Category<select name="area" defaultValue={mixedCategory ? "" : entry?.area ?? draft.launchCategory ?? (scope === "all" && !draft.tool ? "Training" : "Punch list")}>
           {mixedCategory && <option value="">Varies by tool</option>}{launchCategories.map(category => <option key={category}>{category}</option>)}</select></label>}
         {(kind === "plan" || kind === "launch" || kind === "feature") && <>
-          <label>Owner<input name="owner" maxLength={160} defaultValue={entry?.owner ?? ""} /></label>
+          {kind !== "launch" && <label>Owner<input name="owner" maxLength={160} defaultValue={entry?.owner ?? ""} /></label>}
           <label>Due date<input type="date" name="due_date" defaultValue={entry?.due_date ?? ""} /></label>
         </>}
         {(!editChecklist || tool === entry.tool_key) && <label className="wide">Related entry <select name="parent_id" value={related} disabled={!tool || saving} onChange={event => setRelated(event.target.value)}>
