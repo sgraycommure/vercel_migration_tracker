@@ -362,7 +362,7 @@ export default function Home() {
         {!ready || (session && (loading || checkedUser !== userId)) ? <p role="status">Checking access…</p>
           : !client ? <p className="alert">Supabase connection settings are missing for this deployment.</p>
           : session ? <>
-            {!problem && <p className="alert">Access requires an active Commure account in the Enterprise Operations user directory.</p>}
+            {!problem && <p className="alert">Sign in with a verified @commure.com Google account.</p>}
             <div className="actions">
               <button className="secondary" onClick={() => void client.auth.signOut()}>Sign out</button>
               {problem && <button className="primary" onClick={() => setRefresh(value => value + 1)}>Retry</button>}
