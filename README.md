@@ -4,9 +4,9 @@ Internal tracker for PX Dashboard, Customer Operations Workspace, Enterprise Lau
 
 ## Data and access
 
-Apply the two migrations in `supabase/migrations` in order to the shared Enterprise Operations Supabase project. The catalog, feedback, build plans, and test actions are rows in `public.vercel_migration_tracker`.
+Apply the migrations in `supabase/migrations` in order to the shared Enterprise Operations Supabase project. The catalog, feedback, build plans, and test actions are rows in `public.vercel_migration_tracker`.
 
-The app offers Google sign-in. Access requires a verified Commure identity and an active `ent_ops_users` record. All tracker members can submit feedback, build plans, and test actions. Admins and Execs manage the catalog and can edit submitted plans and feedback. Other users can edit their own plans and feedback. Test actions are append-only and the database sets the tester identity and timestamp. Use the tracker to log actions and outcomes against specific deployments and features. Activity inside the five source tools is not collected by this app.
+The app offers Google sign-in. Access requires a verified `@commure.com` Google account. Active `ent_ops_users` records retain their assigned roles. Other verified Commure users receive the standard User role in the tracker. All tracker members can submit feedback, build plans, and test actions. Admins and Execs manage the catalog and can edit submitted plans and feedback. Other users can edit their own plans and feedback. Test actions are append-only and the database sets the tester identity and timestamp. Use the tracker to log actions and outcomes against specific deployments and features. Activity inside the five source tools is not collected by this app.
 
 Catalog status describes the source review. Use the usage tracker to record findings from authenticated preview and production tests.
 
