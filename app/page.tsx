@@ -367,7 +367,7 @@ export default function Home() {
           : session ? <>
             {!problem && <p className="alert">Sign in with a verified @commure.com Google account.</p>}
             <div className="actions">
-              <button className="secondary" onClick={() => void client.auth.signOut()}>Sign out</button>
+              <button className="secondary" onClick={() => void client.auth.signOut({ scope: "local" })}>Sign out</button>
               {problem && <button className="primary" onClick={() => setRefresh(value => value + 1)}>Retry</button>}
             </div>
           </> : trackerGoogleClientId
@@ -470,7 +470,7 @@ export default function Home() {
       </div>
       <div className="sidebar-footer">
         <span title={session.user.email}>{session.user.email}</span>
-        <button onClick={() => void client?.auth.signOut()}>Sign out</button>
+        <button onClick={() => void client?.auth.signOut({ scope: "local" })}>Sign out</button>
       </div>
     </aside>
     <main id="main-content">
