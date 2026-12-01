@@ -119,7 +119,7 @@ export default function ReadinessPlan({ entries, scope, punchOnly = false, manag
       const count = item.entries.filter(copy => copy.status === "Complete").length;
       const complete = count === item.entries.length;
       const byTool = tools.filter(tool => item.entries.some(copy => copy.tool_key === tool.key));
-      const common = (field: "title" | "area" | "owner" | "due_date") =>
+      const common = (field: "title" | "area" | "due_date") =>
         item.entries.every(copy => copy[field] === entry[field]) ? entry[field] : null;
       const title = common("title") ?? entry.title;
       const dueDate = common("due_date");
@@ -154,7 +154,6 @@ export default function ReadinessPlan({ entries, scope, punchOnly = false, manag
             : <strong>{title}</strong>}
           <div className="launch-meta">
             <span>{common("area") ?? "Multiple categories"}</span>
-            {common("owner") && <span>{common("owner")}</span>}
             {dueDate && <span>Due {day.format(new Date(dueDate))}</span>}
             {item.entries.length > 1 && <span>{count}/{item.entries.length} complete</span>}
           </div>
