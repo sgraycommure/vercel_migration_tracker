@@ -92,6 +92,9 @@ export async function readFeedbackSheet(token: string): Promise<FeedbackTab[]> {
 
 function normalizeStatus(value: string) {
   switch (value.trim().toLowerCase()) {
+    case "on hold":
+    case "on-hold":
+      return "On Hold";
     case "reviewed - not proceeding":
     case "reviewed – not proceeding":
     case "no change":

@@ -10,7 +10,7 @@ export type ToolKey = (typeof tools)[number]["key"];
 export type Kind = "tool" | "feature" | "metric" | "feedback" | "plan" | "test" | "launch" | "qa";
 export type Tab = "overview" | "catalog" | "feedback" | "plan" | "test" | "launch" | "testing";
 
-export const feedbackStatuses = ["Pending", "Reviewed - Not Proceeding", "Resolved"] as const;
+export const feedbackStatuses = ["Pending", "On Hold", "Reviewed - Not Proceeding", "Resolved"] as const;
 
 const catalogStatuses = ["Implemented", "Needs verification", "Data gap", "Removed", "Planned"];
 export const statuses: Record<Kind, string[]> = {
